@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>On The Beach | Real-Time Issue & Alert Reporting</title>
+    <title>On The Beach | Beach Safety, Reporting & Support</title>
     <meta
       name="description"
-      content="On The Beach - Report beach hazards, safety concerns, booking issues, and travel problems instantly. Get real-time alerts and support."
+      content="On The Beach helps you report beach issues, get safety alerts, and connect with fast 24/7 support by phone, WhatsApp, or email."
     />
     <meta
       name="keywords"
@@ -23,10 +23,7 @@
       content="Report beach hazards, safety concerns, booking issues, and travel problems instantly. Get real-time alerts and support."
     />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
-    />
+    <meta property="og:image" content="logo.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
@@ -38,12 +35,12 @@
       href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" href="logo.png" as="image" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
       crossorigin="anonymous"
     />
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       :root {
@@ -604,6 +601,38 @@
         overflow: hidden;
         background: var(--gradient-cream);
       }
+      .hero-section::before {
+        content: "";
+        position: absolute;
+        inset: -15% auto auto 55%;
+        width: clamp(220px, 34vw, 420px);
+        height: clamp(220px, 34vw, 420px);
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(23, 137, 168, 0.24) 0%,
+          transparent 70%
+        );
+        filter: blur(20px);
+        animation: driftGlow 10s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      .hero-section::after {
+        content: "";
+        position: absolute;
+        inset: auto -5% -8% auto;
+        width: clamp(180px, 28vw, 320px);
+        height: clamp(180px, 28vw, 320px);
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(245, 200, 66, 0.18) 0%,
+          transparent 72%
+        );
+        filter: blur(24px);
+        animation: driftGlow 12s ease-in-out infinite reverse;
+        pointer-events: none;
+      }
       .hero-title {
         font-family: var(--font-heading);
         font-size: clamp(2.4rem, 5.5vw, 4rem);
@@ -641,6 +670,22 @@
         min-width: 110px;
         position: relative;
         flex: 1 1 120px;
+        padding: 0.9rem 0.95rem;
+        border-radius: 18px;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.92),
+          rgba(248, 250, 252, 0.72)
+        );
+        border: 1px solid rgba(23, 137, 168, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        animation: floatSoft 4.4s ease-in-out infinite;
+      }
+      .stat-item:nth-child(2) {
+        animation-delay: 0.7s;
+      }
+      .stat-item:nth-child(3) {
+        animation-delay: 1.4s;
       }
       .stat-number {
         font-size: 2.6rem;
@@ -688,11 +733,23 @@
         border-color: rgba(23, 137, 168, 0.18);
         transform: translateY(-6px);
       }
+      .hero-image-wrapper::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        pointer-events: none;
+        animation: ringGlow 4s ease-in-out infinite;
+      }
       .hero-image {
         width: 100%;
         display: block;
         position: relative;
         z-index: 0;
+      }
+      main {
+        padding-bottom: 120px;
       }
       @keyframes floatCard {
         0% {
@@ -703,6 +760,34 @@
         }
         100% {
           transform: translateY(0px);
+        }
+      }
+      @keyframes driftGlow {
+        0% {
+          transform: translate3d(0, 0, 0) scale(0.96);
+        }
+        100% {
+          transform: translate3d(24px, -16px, 0) scale(1.06);
+        }
+      }
+      @keyframes floatSoft {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-4px);
+        }
+      }
+      @keyframes ringGlow {
+        0%,
+        100% {
+          opacity: 0.65;
+          transform: scale(0.99);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.01);
         }
       }
 
@@ -795,6 +880,83 @@
         box-shadow: 0 14px 38px rgba(200, 135, 26, 0.32);
       }
 
+      .hero-action-panel {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(23, 137, 168, 0.12);
+        box-shadow: 0 18px 50px rgba(10, 52, 64, 0.08);
+        border-radius: 28px;
+        padding: 1.5rem;
+        margin-top: 1.8rem;
+        max-width: 100%;
+        width: 100%;
+      }
+      .hero-action-panel .action-label {
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--ocean);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .hero-action-panel .action-copy {
+        margin-top: 0.75rem;
+        max-width: 540px;
+        color: var(--text-mid);
+        line-height: 1.8;
+      }
+      .hero-action-panel .action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+        margin-top: 1.4rem;
+      }
+      .bottom-cta-bar {
+        position: fixed;
+        inset: auto 0 0 0;
+        background: rgba(10, 52, 64, 0.95);
+        color: #fff;
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        z-index: 1100;
+        box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.18);
+        padding: 1rem 1.25rem;
+      }
+      .bottom-cta-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .bottom-cta-inner .bottom-cta-text {
+        font-size: 0.95rem;
+        color: #f3f7fb;
+        line-height: 1.5;
+        flex: 1 1 240px;
+      }
+      .bottom-cta-inner .bottom-cta-text a {
+        color: #ffffff;
+        text-decoration: underline;
+        font-weight: 700;
+      }
+      .bottom-cta-inner .bottom-cta-button {
+        white-space: nowrap;
+      }
+      @media (max-width: 768px) {
+        .hero-action-panel {
+          padding: 1.25rem;
+        }
+        .bottom-cta-bar {
+          padding: 0.95rem 1rem;
+        }
+        .bottom-cta-inner {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .bottom-cta-inner .bottom-cta-button {
+          width: 100%;
+        }
+      }
+
       .section-title {
         font-family: var(--font-heading);
         font-size: clamp(1.9rem, 4.5vw, 3rem);
@@ -831,6 +993,53 @@
         text-transform: uppercase;
         border: 1px solid rgba(23, 137, 168, 0.1);
       }
+      .hero-badge {
+        position: relative;
+        overflow: hidden;
+        animation: badgeFloat 4.2s ease-in-out infinite;
+      }
+      .hero-badge::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.45),
+          transparent
+        );
+        transform: translateX(-140%);
+        animation: badgeShimmer 3.4s linear infinite;
+      }
+      .hero-badge--teal {
+        background: rgba(20, 184, 166, 0.12);
+        color: var(--teal-bright);
+        border-color: rgba(20, 184, 166, 0.2);
+        animation-delay: 0.6s;
+      }
+      .hero-badge--sunset {
+        background: rgba(232, 112, 48, 0.12);
+        color: var(--sunset);
+        border-color: rgba(232, 112, 48, 0.2);
+        animation-delay: 1.2s;
+      }
+      @keyframes badgeFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-3px);
+        }
+      }
+      @keyframes badgeShimmer {
+        0% {
+          transform: translateX(-140%);
+        }
+        100% {
+          transform: translateX(140%);
+        }
+      }
 
       /* Features */
       .features-section {
@@ -852,6 +1061,39 @@
         position: relative;
         overflow: hidden;
         box-shadow: var(--shadow-xs);
+      }
+      .feature-card,
+      .step-card,
+      .integration-card,
+      .testimonial-card,
+      .faq-item {
+        position: relative;
+        overflow: hidden;
+      }
+      .feature-card::after,
+      .step-card::after,
+      .integration-card::after,
+      .testimonial-card::after,
+      .faq-item::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        background: linear-gradient(
+          120deg,
+          transparent 10%,
+          rgba(34, 167, 201, 0.16) 50%,
+          transparent 90%
+        );
+        transform: translateX(-140%);
+        transition: transform 0.7s ease;
+        pointer-events: none;
+      }
+      .feature-card:hover::after,
+      .step-card:hover::after,
+      .integration-card:hover::after,
+      .testimonial-card:hover::after,
+      .faq-item:hover::after {
+        transform: translateX(140%);
       }
       .feature-card::before {
         content: "";
@@ -1054,6 +1296,39 @@
       .gallery-overlay p {
         font-size: 0.8rem;
         opacity: 0.8;
+      }
+      .live-feed-card {
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+        animation: feedPulse 6s ease-in-out infinite;
+      }
+      .live-feed-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 48px rgba(14, 90, 107, 0.16);
+      }
+      .live-feed-dot {
+        animation: dotPulse 1.4s ease-in-out infinite;
+      }
+      @keyframes feedPulse {
+        0%,
+        100% {
+          box-shadow: 0 18px 42px rgba(10, 52, 64, 0.08);
+        }
+        50% {
+          box-shadow: 0 22px 52px rgba(23, 137, 168, 0.16);
+        }
+      }
+      @keyframes dotPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 0.8;
+        }
       }
 
       /* How It Works */
@@ -1821,8 +2096,33 @@
           gap: 1.5rem;
         }
         .integration-grid {
-          grid-template-columns: repeat(2, 1fr);
+          grid-template-columns: 1fr;
           gap: 1rem;
+        }
+        .hero-action-panel {
+          padding: 1.25rem;
+        }
+        .hero-action-panel .action-copy {
+          max-width: 100%;
+        }
+        .hero-action-panel .action-buttons {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.9rem;
+        }
+        .hero-action-panel .action-buttons a,
+        .hero-action-panel .action-buttons button {
+          width: 100%;
+          justify-content: center;
+          min-width: 0;
+        }
+        .hero-action-panel {
+          width: 100%;
+          max-width: 100%;
+        }
+        .hero-image-wrapper {
+          max-width: 100%;
+          margin-bottom: 1.5rem;
         }
         .btn-primary,
         .btn-secondary,
@@ -1833,6 +2133,12 @@
         .container {
           padding-left: 1rem;
           padding-right: 1rem;
+        }
+        main {
+          padding-bottom: 170px;
+        }
+        .bottom-cta-bar {
+          padding: 0.95rem 1rem;
         }
         .modal-content {
           max-height: 90vh;
@@ -1897,7 +2203,7 @@
           font-size: 1.7rem;
         }
         .integration-grid {
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: 1fr;
           gap: 0.7rem;
         }
         .integration-card {
@@ -1914,6 +2220,18 @@
         .btn-accent {
           width: 100%;
           justify-content: center;
+        }
+        .hero-action-panel .action-buttons {
+          gap: 0.75rem;
+        }
+        .hero-action-panel .action-label,
+        .hero-action-panel h3,
+        .hero-action-panel .action-copy {
+          text-align: left;
+        }
+        .hero-action-panel .action-buttons a,
+        .hero-action-panel .action-buttons button {
+          max-width: 100%;
         }
         .cta-title {
           font-size: 1.8rem;
@@ -1970,8 +2288,46 @@
         }
       }
     </style>
+    <style>
+      /* Accessibility and focus styles */
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: auto;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .skip-link:focus {
+        left: 1rem;
+        top: 1rem;
+        width: auto;
+        height: auto;
+        padding: 0.5rem 0.75rem;
+        background: white;
+        color: var(--text-dark);
+        border-radius: 6px;
+        box-shadow: 0 6px 18px rgba(10, 52, 64, 0.12);
+        z-index: 1200;
+      }
+      :focus {
+        outline: none;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ocean-bright);
+        outline-offset: 3px;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        box-shadow: 0 6px 20px rgba(23, 137, 168, 0.12);
+      }
+    </style>
   </head>
   <body>
+    <a href="#home" class="skip-link">Skip to content</a>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
@@ -1985,9 +2341,10 @@
       <div class="splash-inner">
         <div class="splash-ring"></div>
         <img
-          src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚠️</text></svg>"
-          alt="On The Beach Logo"
+          src="logo.png"
+          alt="On The Beach logo — real-time issue reporting and alerts"
           class="splash-logo-img"
+          decoding="async"
         />
         <h1 class="splash-title">On The Beach</h1>
         <p class="splash-subtitle">Real-Time Issue & Alert Reporting</p>
@@ -2032,14 +2389,20 @@
         <div class="flex justify-between items-center py-3">
           <a href="#home" class="logo">
             <img
-              src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚠️</text></svg>"
-              alt="On The Beach logo"
+              src="logo.png"
+              alt="On The Beach logo — report beach issues & get alerts"
               width="50"
               height="50"
+              loading="lazy"
+              decoding="async"
             />
             <span>On The Beach</span>
           </a>
-          <nav class="hidden md:flex space-x-7">
+          <nav
+            class="hidden md:flex space-x-7"
+            role="navigation"
+            aria-label="Primary"
+          >
             <a href="#home" class="nav-link">Home</a>
             <a href="#features" class="nav-link">Report Types</a>
             <a href="#showcase" class="nav-link">Live Alerts</a>
@@ -2053,7 +2416,7 @@
               onclick="showContactInfo()"
             >
               <i class="fas fa-phone-alt"></i
-              ><span class="ml-2">+254 7575 385544</span>
+              ><span class="ml-2">+447454740110</span>
             </button>
             <button class="btn-primary" onclick="openContactModal('header')">
               <i class="fas fa-flag"></i><span>Report Issue</span>
@@ -2062,6 +2425,7 @@
               class="md:hidden text-2xl text-ocean focus:outline-none focus:ring-2 focus:ring-ocean-bright rounded p-1"
               id="mobileMenuBtn"
               aria-label="Open menu"
+              aria-controls="mobileMenu"
               aria-expanded="false"
             >
               <i class="fas fa-bars"></i>
@@ -2087,7 +2451,7 @@
       >
         &times;
       </button>
-      <nav>
+      <nav role="navigation" aria-label="Mobile">
         <a href="#home" onclick="closeMobileMenu()">Home</a>
         <a href="#features" onclick="closeMobileMenu()">Report Types</a>
         <a href="#showcase" onclick="closeMobileMenu()">Live Alerts</a>
@@ -2106,9 +2470,9 @@
       </button>
       <div class="mt-6 pt-6 border-t border-gray-200">
         <a
-          href="tel:+2547575385544"
+          href="tel:+447454740110"
           class="text-ocean font-semibold hover:text-ocean-bright transition"
-          ><i class="fas fa-phone-alt mr-2"></i> +254 7575 385544</a
+          ><i class="fas fa-phone-alt mr-2"></i> +447454740110</a
         >
       </div>
     </div>
@@ -2128,16 +2492,10 @@
           >
             <div class="fade-in">
               <div class="flex items-center gap-2 mb-4 flex-wrap">
-                <span class="badge"
+                <span class="badge hero-badge hero-badge--sunset"
                   ><i class="fas fa-bolt mr-1"></i> Real-Time Reporting</span
                 >
-                <span
-                  class="badge"
-                  style="
-                    background: rgba(20, 184, 166, 0.07);
-                    color: var(--teal-bright);
-                    border-color: rgba(20, 184, 166, 0.1);
-                  "
+                <span class="badge hero-badge hero-badge--teal"
                   ><i class="fas fa-check-circle mr-1"></i> 5,000+ Issues
                   Resolved</span
                 >
@@ -2182,18 +2540,47 @@
                   <div class="stat-label">Issues Resolved</div>
                 </div>
               </div>
+              <div class="hero-action-panel fade-in">
+                <div class="action-label">Instant beach support</div>
+                <h3 class="text-2xl font-semibold text-gray-900 mt-3">
+                  Get help now with one tap.
+                </h3>
+                <p class="action-copy">
+                  Call our support line, open WhatsApp, or submit a report
+                  directly. We make it easy to get fast assistance for any beach
+                  or travel issue.
+                </p>
+                <div class="action-buttons">
+                  <a href="tel:+447454740110" class="btn-secondary"
+                    >Call +447454740110</a
+                  >
+                  <button class="btn-primary" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp"></i><span>WhatsApp Support</span>
+                  </button>
+                  <button
+                    class="btn-accent"
+                    onclick="openContactModal('hero_quick')"
+                  >
+                    <i class="fas fa-flag"></i><span>Submit a Report</span>
+                  </button>
+                </div>
+              </div>
             </div>
             <div class="fade-in">
               <div class="hero-image-wrapper">
                 <img
-                  src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
-                  alt="Beautiful beach with calm waves"
+                  src="WhatsApp Image 2026-06-24 at 7.14.01 PM (1).jpeg"
+                  alt="Local beach scene — On The Beach field photo"
                   class="hero-image"
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="800"
                 />
               </div>
               <!-- Live Feed Card -->
               <div
-                class="bg-white rounded-2xl border border-gray-100 shadow-lg overflow-hidden"
+                class="live-feed-card bg-white rounded-2xl border border-gray-100 shadow-lg overflow-hidden"
               >
                 <div
                   class="bg-gradient-to-r from-[#0a3440] to-[#1789a8] p-4 flex justify-between items-center"
@@ -2203,7 +2590,7 @@
                   </div>
                   <div class="flex items-center text-white/80 text-sm">
                     <span
-                      class="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"
+                      class="live-feed-dot w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"
                     ></span
                     >Active
                   </div>
@@ -2278,6 +2665,70 @@
                   </button>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Highlights -->
+      <section
+        class="features-section"
+        id="highlights"
+        style="background: #f7f6f3; padding-top: clamp(3rem, 5vw, 6rem)"
+      >
+        <div class="container">
+          <div class="text-center mb-8 md:mb-12">
+            <span class="badge mb-4"
+              ><i class="fas fa-star mr-2"></i> WHY CHOOSE US</span
+            >
+            <h2 class="section-title fade-in">
+              Great Support, Fast Response, Better Beach Safety
+            </h2>
+            <p class="section-subtitle fade-in">
+              We make reporting beach issues easy, reliable, and powerful with
+              live alerts, local teams, and simple contact channels.
+            </p>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card fade-in">
+              <div class="feature-icon">
+                <i class="fas fa-headset"></i>
+              </div>
+              <h3 class="feature-title">24/7 Local Support</h3>
+              <p class="text-gray-600">
+                Speak to our support team any time, with fast responses by
+                phone, WhatsApp, or email.
+              </p>
+            </div>
+            <div class="feature-card fade-in">
+              <div class="feature-icon">
+                <i class="fas fa-camera-retro"></i>
+              </div>
+              <h3 class="feature-title">Photo & Location Upload</h3>
+              <p class="text-gray-600">
+                Share photos and exact locations so issues are handled quickly
+                and accurately.
+              </p>
+            </div>
+            <div class="feature-card fade-in">
+              <div class="feature-icon">
+                <i class="fas fa-bell"></i>
+              </div>
+              <h3 class="feature-title">Real-Time Alerts</h3>
+              <p class="text-gray-600">
+                Get notifications for beach conditions, safety warnings, and
+                service updates instantly.
+              </p>
+            </div>
+            <div class="feature-card fade-in">
+              <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h3 class="feature-title">Trusted Protection</h3>
+              <p class="text-gray-600">
+                Your report is handled securely, with confidentiality and quick
+                action when you need it most.
+              </p>
             </div>
           </div>
         </div>
@@ -2456,23 +2907,60 @@
               <div class="text-lg md:text-xl font-bold text-white">
                 <i class="fas fa-bell mr-2"></i> Live Reporting Dashboard
               </div>
-              <div class="showcase-tabs">
-                <button class="showcase-tab active" data-tab="all">
+              <div
+                class="showcase-tabs"
+                role="tablist"
+                aria-label="Report filters"
+              >
+                <button
+                  id="tab-all"
+                  class="showcase-tab active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="all-pane"
+                  data-tab="all"
+                >
                   <i class="fas fa-list mr-2"></i> All Reports
                 </button>
-                <button class="showcase-tab" data-tab="safety">
+                <button
+                  id="tab-safety"
+                  class="showcase-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="safety-pane"
+                  data-tab="safety"
+                >
                   <i class="fas fa-shield-alt mr-2"></i> Safety
                 </button>
-                <button class="showcase-tab" data-tab="booking">
+                <button
+                  id="tab-booking"
+                  class="showcase-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="booking-pane"
+                  data-tab="booking"
+                >
                   <i class="fas fa-calendar-times mr-2"></i> Booking
                 </button>
-                <button class="showcase-tab" data-tab="cleanliness">
+                <button
+                  id="tab-cleanliness"
+                  class="showcase-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="cleanliness-pane"
+                  data-tab="cleanliness"
+                >
                   <i class="fas fa-trash mr-2"></i> Cleanliness
                 </button>
               </div>
             </div>
             <div class="showcase-content">
-              <div class="showcase-pane active" id="all-pane">
+              <div
+                class="showcase-pane active"
+                id="all-pane"
+                role="tabpanel"
+                aria-labelledby="tab-all"
+              >
                 <div class="space-y-4">
                   <div
                     class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl border-l-4 border-yellow-500"
@@ -2590,7 +3078,12 @@
                   </button>
                 </div>
               </div>
-              <div class="showcase-pane" id="safety-pane">
+              <div
+                class="showcase-pane"
+                id="safety-pane"
+                role="tabpanel"
+                aria-labelledby="tab-safety"
+              >
                 <div class="space-y-4">
                   <div
                     class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl border-l-4 border-red-500"
@@ -2627,7 +3120,12 @@
                   </button>
                 </div>
               </div>
-              <div class="showcase-pane" id="booking-pane">
+              <div
+                class="showcase-pane"
+                id="booking-pane"
+                role="tabpanel"
+                aria-labelledby="tab-booking"
+              >
                 <div class="space-y-4">
                   <div
                     class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl border-l-4 border-blue-500"
@@ -2667,7 +3165,12 @@
                   </button>
                 </div>
               </div>
-              <div class="showcase-pane" id="cleanliness-pane">
+              <div
+                class="showcase-pane"
+                id="cleanliness-pane"
+                role="tabpanel"
+                aria-labelledby="tab-cleanliness"
+              >
                 <div class="space-y-4">
                   <div
                     class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl border-l-4 border-orange-500"
@@ -2728,68 +3231,86 @@
           <div class="gallery-grid">
             <div class="gallery-item fade-in">
               <img
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
-                alt="Diani Beach"
+                src="WhatsApp Image 2026-06-24 at 7.14.01 PM (1).jpeg"
+                alt="Sunset coast"
                 loading="lazy"
-              />
-              <div class="gallery-overlay">
-                <h4>Diani Beach</h4>
-                <p>White sands, turquoise waters</p>
-              </div>
-            </div>
-            <div class="gallery-item fade-in">
-              <img
-                src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80"
-                alt="Watamu Beach"
-                loading="lazy"
-              />
-              <div class="gallery-overlay">
-                <h4>Watamu</h4>
-                <p>Marine park, crystal clear</p>
-              </div>
-            </div>
-            <div class="gallery-item fade-in">
-              <img
-                src="https://images.unsplash.com/photo-1535498730771-e735b998cd64?auto=format&fit=crop&w=600&q=80"
-                alt="Nyali Beach"
-                loading="lazy"
-              />
-              <div class="gallery-overlay">
-                <h4>Nyali</h4>
-                <p>Mombasa's vibrant shoreline</p>
-              </div>
-            </div>
-            <div class="gallery-item fade-in">
-              <img
-                src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=600&q=80"
-                alt="Malindi Beach"
-                loading="lazy"
-              />
-              <div class="gallery-overlay">
-                <h4>Malindi</h4>
-                <p>Historic coastal town</p>
-              </div>
-            </div>
-            <div class="gallery-item fade-in">
-              <img
-                src="https://images.unsplash.com/photo-1520454974749-611b7248ffdb?auto=format&fit=crop&w=600&q=80"
-                alt="Sunset at the beach"
-                loading="lazy"
+                decoding="async"
+                width="800"
+                height="600"
               />
               <div class="gallery-overlay">
                 <h4>Sunset Coast</h4>
-                <p>Golden hour magic</p>
+                <p>Beachside views and golden light</p>
               </div>
             </div>
             <div class="gallery-item fade-in">
               <img
-                src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80"
-                alt="Beach activities"
+                src="image.png"
+                alt="Beach shoreline"
                 loading="lazy"
+                decoding="async"
+                width="800"
+                height="600"
               />
               <div class="gallery-overlay">
-                <h4>Beach Life</h4>
-                <p>Activities &amp; relaxation</p>
+                <h4>Shoreline</h4>
+                <p>Clean beaches, clear skies</p>
+              </div>
+            </div>
+            <div class="gallery-item fade-in">
+              <img
+                src="download.png"
+                alt="Beach activity"
+                loading="lazy"
+                decoding="async"
+                width="800"
+                height="600"
+              />
+              <div class="gallery-overlay">
+                <h4>Beach Activity</h4>
+                <p>Fun and safe beach days</p>
+              </div>
+            </div>
+            <div class="gallery-item fade-in">
+              <img
+                src="download (1).png"
+                alt="Local beach scene"
+                loading="lazy"
+                decoding="async"
+                width="800"
+                height="600"
+              />
+              <div class="gallery-overlay">
+                <h4>Local Scene</h4>
+                <p>Friendly local support</p>
+              </div>
+            </div>
+            <div class="gallery-item fade-in">
+              <img
+                src="e78e12ae44f8a7dc71cbb068448ad051.webp"
+                alt="Beach sunset"
+                loading="lazy"
+                decoding="async"
+                width="800"
+                height="600"
+              />
+              <div class="gallery-overlay">
+                <h4>Evening Glow</h4>
+                <p>Peaceful coastal evenings</p>
+              </div>
+            </div>
+            <div class="gallery-item fade-in">
+              <img
+                src="logo.png"
+                alt="On The Beach logo"
+                loading="lazy"
+                decoding="async"
+                width="600"
+                height="400"
+              />
+              <div class="gallery-overlay">
+                <h4>On The Beach</h4>
+                <p>Trusted beach support and safety</p>
               </div>
             </div>
           </div>
@@ -2902,7 +3423,7 @@
                 Speak directly to a support agent.
               </p>
               <a
-                href="tel:+2547575385544"
+                href="tel:+447454740110"
                 class="btn-secondary text-sm mt-4 w-full text-center"
                 ><i class="fas fa-phone-alt mr-2"></i> Call Now</a
               >
@@ -3226,9 +3747,9 @@
               </div>
               <h4 class="font-bold text-lg mb-2 text-white">Call Us</h4>
               <a
-                href="tel:+2547575385544"
+                href="tel:+447454740110"
                 class="text-white/80 hover:text-white transition"
-                >+254 7575 385544</a
+                >+447454740110</a
               >
               <p class="text-white/60 text-sm mt-1">24/7 Support Line</p>
             </div>
@@ -3289,7 +3810,7 @@
                 ><i class="fas fa-envelope"></i
               ></a>
               <a
-                href="tel:+2547575385544"
+                href="tel:+447454740110"
                 class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-ocean-bright transition text-white"
                 aria-label="Phone"
                 ><i class="fas fa-phone-alt"></i
@@ -3364,9 +3885,9 @@
             </p>
             <div class="flex flex-wrap justify-center gap-4 text-sm">
               <a
-                href="tel:+2547575385544"
+                href="tel:+447454740110"
                 class="text-gray-400 hover:text-white transition"
-                >+254 7575 385544</a
+                >+447454740110</a
               ><span class="text-gray-600">•</span
               ><a
                 href="mailto:onthebeachlivesupport@gmail.com"
@@ -3446,7 +3967,7 @@
                 name="user_phone"
                 class="form-input"
                 required
-                placeholder="+254 7575 385544"
+                placeholder="+447454740110"
               />
               <div class="form-error" id="user_phoneError">
                 <i class="fas fa-exclamation-circle mr-1"></i>Please enter a
@@ -3625,7 +4146,7 @@
               <i class="fas fa-shield-alt mr-1 text-green-500"></i> Your
               information is secure <span class="mx-2">•</span> Need immediate
               help? Call
-              <span class="font-medium text-gray-600">+254 7575 385544</span>
+              <span class="font-medium text-gray-600">+447454740110</span>
             </p>
           </div>
         </div>
@@ -3640,12 +4161,108 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script>
       const CONFIG = {
-        contactPhone: "+2547575385544",
+        contactPhone: "+447454740110",
         contactEmail: "onthebeachlivesupport@gmail.com",
-        whatsappNumber: "2547575385544",
+        whatsappNumber: "447454740110",
         defaultMessage:
           "Hello On The Beach, I need to report an issue. Can you help?",
       };
+      const audioContext = new (
+        window.AudioContext || window.webkitAudioContext
+      )();
+
+      function playTone({
+        frequency = 440,
+        type = "sine",
+        duration = 0.14,
+        volume = 0.15,
+        delay = 0,
+      }) {
+        if (!audioContext) return;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        gain.gain.setValueAtTime(0, audioContext.currentTime + delay);
+        gain.gain.linearRampToValueAtTime(
+          volume,
+          audioContext.currentTime + delay + 0.01,
+        );
+        gain.gain.exponentialRampToValueAtTime(
+          0.001,
+          audioContext.currentTime + delay + duration,
+        );
+        oscillator.start(audioContext.currentTime + delay);
+        oscillator.stop(audioContext.currentTime + delay + duration + 0.02);
+      }
+
+      function initSound() {
+        if (audioContext.state === "suspended") {
+          audioContext.resume().catch(() => {});
+        }
+      }
+
+      function playSound(name) {
+        initSound();
+        switch (name) {
+          case "click":
+            playTone({
+              frequency: 980,
+              type: "triangle",
+              duration: 0.08,
+              volume: 0.14,
+            });
+            break;
+          case "open":
+            playTone({
+              frequency: 520,
+              type: "sine",
+              duration: 0.12,
+              volume: 0.16,
+            });
+            playTone({
+              frequency: 760,
+              type: "sine",
+              duration: 0.12,
+              volume: 0.1,
+              delay: 0.06,
+            });
+            break;
+          case "success":
+            playTone({
+              frequency: 660,
+              type: "triangle",
+              duration: 0.12,
+              volume: 0.16,
+            });
+            playTone({
+              frequency: 880,
+              type: "sine",
+              duration: 0.14,
+              volume: 0.16,
+              delay: 0.1,
+            });
+            break;
+          case "alert":
+            playTone({
+              frequency: 420,
+              type: "square",
+              duration: 0.16,
+              volume: 0.16,
+            });
+            break;
+          default:
+            playTone({
+              frequency: 620,
+              type: "sine",
+              duration: 0.1,
+              volume: 0.14,
+            });
+        }
+      }
+
       const $ = (s, c = document) => c.querySelector(s);
       const $$ = (s, c = document) => [...c.querySelectorAll(s)];
       let currentFormSource = "";
@@ -3687,23 +4304,41 @@
       window.addEventListener("scroll", () => {
         backBtn.classList.toggle("visible", window.scrollY > 400);
       });
-      backBtn.addEventListener("click", () =>
-        window.scrollTo({ top: 0, behavior: "smooth" }),
-      );
+      backBtn.addEventListener("click", () => {
+        playSound("click");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
 
       // Mobile menu
       function openMobileMenu() {
         if (window.innerWidth <= 768) {
-          document.getElementById("mobileMenu").classList.add("active");
-          document.getElementById("mobileMenuOverlay").classList.add("active");
+          playSound("open");
+          const menu = document.getElementById("mobileMenu");
+          const overlay = document.getElementById("mobileMenuOverlay");
+          const btn = document.getElementById("mobileMenuBtn");
+          if (menu) menu.classList.add("active");
+          if (overlay) overlay.classList.add("active");
+          if (btn) btn.setAttribute("aria-expanded", "true");
           document.body.style.overflow = "hidden";
+          // focus first link inside menu for keyboard users
+          setTimeout(() => {
+            const first = menu && menu.querySelector("a, button");
+            if (first) first.focus();
+          }, 80);
         }
       }
 
       function closeMobileMenu() {
-        document.getElementById("mobileMenu").classList.remove("active");
-        document.getElementById("mobileMenuOverlay").classList.remove("active");
+        playSound("click");
+        const menu = document.getElementById("mobileMenu");
+        const overlay = document.getElementById("mobileMenuOverlay");
+        const btn = document.getElementById("mobileMenuBtn");
+        if (menu) menu.classList.remove("active");
+        if (overlay) overlay.classList.remove("active");
+        if (btn) btn.setAttribute("aria-expanded", "false");
         document.body.style.overflow = "auto";
+        // return focus to toggle button
+        if (btn) btn.focus();
       }
       document
         .getElementById("mobileMenuBtn")
@@ -3713,19 +4348,36 @@
         .addEventListener("click", closeMobileMenu);
 
       // Showcase tabs
-      document.querySelectorAll(".showcase-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const tabId = tab.dataset.tab;
-          document
-            .querySelectorAll(".showcase-tab")
-            .forEach((t) => t.classList.remove("active"));
-          tab.classList.add("active");
-          document.querySelectorAll(".showcase-pane").forEach((pane) => {
-            pane.classList.remove("active");
-            if (pane.id === `${tabId}-pane`) pane.classList.add("active");
-          });
+      const tabs = [...document.querySelectorAll(".showcase-tab")];
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => activateTab(tab));
+        tab.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            const next = tabs[(idx + 1) % tabs.length];
+            next.focus();
+          } else if (e.key === "ArrowLeft") {
+            const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+            prev.focus();
+          } else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activateTab(tab);
+          }
         });
       });
+
+      function activateTab(tab) {
+        const tabId = tab.dataset.tab;
+        tabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".showcase-pane").forEach((pane) => {
+          pane.classList.remove("active");
+          if (pane.id === `${tabId}-pane`) pane.classList.add("active");
+        });
+      }
 
       // FAQ
       function toggleFAQ(el) {
@@ -3735,8 +4387,25 @@
       }
       window.toggleFAQ = toggleFAQ;
 
+      // Make gallery items keyboard-accessible: Enter opens image in new tab
+      document.querySelectorAll(".gallery-item").forEach((gi) => {
+        gi.setAttribute("tabindex", "0");
+        gi.setAttribute("role", "button");
+        const img = gi.querySelector("img");
+        const label = gi.querySelector(".gallery-overlay h4");
+        if (label)
+          gi.setAttribute("aria-label", label.textContent || "Gallery image");
+        gi.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (img && img.src) window.open(img.src, "_blank");
+          }
+        });
+      });
+
       // Contact info
       function showContactInfo() {
+        playSound("alert");
         alert(
           `On The Beach Support\n\n📞 Call: ${CONFIG.contactPhone}\n📧 Email: ${CONFIG.contactEmail}\n💬 WhatsApp: 24/7\n\nAvailable 24/7 for all your reporting and support needs.`,
         );
@@ -3744,6 +4413,7 @@
       window.showContactInfo = showContactInfo;
 
       function openWhatsApp() {
+        playSound("open");
         window.open(
           `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.defaultMessage)}`,
           "_blank",
@@ -3752,6 +4422,7 @@
       window.openWhatsApp = openWhatsApp;
 
       function openContactModal(source = "") {
+        playSound("click");
         currentFormSource = source;
         const chip = document.getElementById("modalSourceChip");
         if (chip)
@@ -3768,6 +4439,7 @@
       window.openContactModal = openContactModal;
 
       function closeContactModal() {
+        playSound("click");
         document.getElementById("contactModal").classList.add("hidden");
         document.body.style.overflow = "auto";
         document.getElementById("contactForm").reset();
@@ -3781,12 +4453,14 @@
       window.closeContactModal = closeContactModal;
 
       function openSuccessModal() {
+        playSound("success");
         document.getElementById("successModal").classList.remove("hidden");
         document.body.style.overflow = "hidden";
       }
       window.openSuccessModal = openSuccessModal;
 
       function closeSuccessModal() {
+        playSound("click");
         document.getElementById("successModal").classList.add("hidden");
         document.body.style.overflow = "auto";
       }
@@ -3816,6 +4490,15 @@
 
       function validatePhone(phone) {
         return /^[0-9+\-\s()]{10,}$/.test(phone);
+      }
+
+      function escapeHtml(value = "") {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
       function showError(fieldId, msg) {
@@ -3850,8 +4533,57 @@
             issue_type: this.issue_type.value,
             location: this.location.value.trim(),
             message: this.message.value.trim(),
-            source: currentFormSource,
+            source: currentFormSource || "Report Issue",
             timestamp: new Date().toLocaleString("en-KE"),
+          };
+          const issueTypeMap = {
+            safety: "Safety Hazard",
+            booking: "Booking & Payment",
+            cleanliness: "Cleanliness & Maintenance",
+            travel: "Travel & Logistics",
+            emergency: "Emergency",
+            feedback: "General Feedback",
+          };
+          const issueTypeLabel =
+            issueTypeMap[data.issue_type] || data.issue_type;
+          const priority =
+            data.issue_type === "emergency" || data.issue_type === "safety"
+              ? "High"
+              : data.issue_type === "booking"
+                ? "Medium"
+                : "Normal";
+          const trackingId = `${Date.now().toString().slice(-6)}${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+          const emailHtml = `
+            <div style="font-family:Arial,sans-serif;color:#0f172a;line-height:1.7;">
+              <div style="max-width:680px;margin:0 auto;padding:24px;border:1px solid #dbe7ec;border-radius:24px;background:#ffffff;box-shadow:0 20px 45px rgba(10,52,64,0.08);">
+                <div style="background:linear-gradient(135deg,#0a3440 0%,#1789a8 100%);padding:20px 24px;border-radius:18px 18px 0 0;color:#fff;text-align:center;font-weight:800;letter-spacing:1px;">
+                  ON THE BEACH • REAL-TIME ISSUE REPORTING
+                </div>
+                <div style="padding:24px;">
+                  <h2 style="margin:0 0 10px;color:#0a3440;font-size:24px;">New Report Received</h2>
+                  <p style="margin:0 0 16px;color:#4b5563;">Hello <strong>${escapeHtml(data.user_name)}</strong>, a new report has been received from the website.</p>
+                  <div style="background:#f8fbfc;border:1px solid #dceaf0;border-radius:16px;padding:16px 18px;margin-bottom:16px;">
+                    <div style="font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#0e5a6b;font-weight:800;margin-bottom:8px;">Report details</div>
+                    <div style="font-size:14px;color:#334155;"><strong>Issue type:</strong> ${escapeHtml(issueTypeLabel)}</div>
+                    <div style="font-size:14px;color:#334155;"><strong>Location:</strong> ${escapeHtml(data.location)}</div>
+                    <div style="font-size:14px;color:#334155;"><strong>Phone:</strong> ${escapeHtml(data.user_phone)}</div>
+                    <div style="font-size:14px;color:#334155;"><strong>Email:</strong> ${escapeHtml(data.user_email)}</div>
+                    <div style="font-size:14px;color:#334155;margin-top:8px;"><strong>Description:</strong><br>${escapeHtml(data.message)}</div>
+                  </div>
+                  <div style="font-size:13px;color:#64748b;">Tracking ID: <strong>#OTB-${escapeHtml(trackingId)}</strong> • Priority: <strong>${escapeHtml(priority)}</strong> • Submitted: <strong>${escapeHtml(data.timestamp)}</strong></div>
+                </div>
+              </div>
+            </div>`;
+          const templateData = {
+            ...data,
+            issue_type: issueTypeLabel,
+            tracking_id: trackingId,
+            priority,
+            contact_phone: CONFIG.contactPhone,
+            contact_email: CONFIG.contactEmail,
+            site_url: "https://onthebeach.netlify.app",
+            email_html: emailHtml,
+            subject: `On The Beach report received (${issueTypeLabel})`,
           };
           let valid = true;
           if (!data.user_name) {
@@ -3893,14 +4625,14 @@
 
           try {
             await emailjs.send("service_9gfd7am", "template_xovgist", {
-              to_email: data.user_email,
-              to_name: data.user_name,
-              ...data,
+              to_email: templateData.user_email,
+              to_name: templateData.user_name,
+              ...templateData,
             });
             await emailjs.send("service_9gfd7am", "template_dq3tlak", {
               to_email: CONFIG.contactEmail,
               to_name: "On The Beach Team",
-              ...data,
+              ...templateData,
             });
             closeContactModal();
             openSuccessModal();
@@ -3988,5 +4720,6 @@
 
       console.log("On The Beach — Issue Reporting Platform Loaded!");
     </script>
+    <script src="enhancements.js"></script>
   </body>
 </html>
